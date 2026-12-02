@@ -1,0 +1,7 @@
+version: 2
+apt:
+  repository: https://isaac.download.nvidia.com/isaac-ros/release-4.6
+docker:
+  image:
+    additional_image_keys:
+      - urc_nvblox

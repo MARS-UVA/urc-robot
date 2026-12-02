@@ -1,0 +1,17 @@
+/nvblox_node:
+  ros__parameters:
+    global_frame: odom
+    use_color: true
+    use_depth: true
+    use_lidar: true
+    use_tf_transforms: true
+    input_qos: SENSOR_DATA
+    integrate_color_rate_hz: 5.0
+    integrate_depth_rate_hz: 10.0
+    integrate_lidar_rate_hz: 10.0
+    lidar_width: 360
+    lidar_height: 32
+    lidar_vertical_fov_rad: 0.523599
+    use_non_equal_vertical_fov_lidar_params: false
+    lidar_min_valid_range_m: 0.7
+    use_lidar_motion_compensation: false
