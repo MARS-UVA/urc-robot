@@ -48,7 +48,15 @@ def generate_launch_description():
         arguments=["diff_drive_controller", "--controller-manager", "/controller_manager"],
     )
 
-    # 6. Teleop Test
+    # 6. Gamepad driver (SDL standard layout, publishes /joy)
+    joy_node = Node(
+        package="joy",
+        executable="game_controller_node",
+        parameters=[{"deadzone": 0.05, "autorepeat_rate": 20.0}],
+        output="screen",
+    )
+
+    # 7. Teleop Test
     test_teleop = Node(
             package="teleop",
             executable="teleop",
@@ -60,5 +68,6 @@ def generate_launch_description():
         control_node,
         joint_state_broadcaster_spawner,
         diff_drive_controller_spawner,
+        joy_node,
         test_teleop,
     ])

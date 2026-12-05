@@ -29,7 +29,7 @@ class Teleop(Node):
             return
 
         self.target_linear = 0.5 * msg.axes[1]
-        self.target_angular = -0.5 * msg.axes[0]
+        self.target_angular = 0.5 * msg.axes[0] # positive = ccw
 
     def publish_loop(self):
         # Create the stamped message
