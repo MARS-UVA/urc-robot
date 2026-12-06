@@ -1,6 +1,5 @@
 """Launch the URC rover in Gazebo."""
 
-import math
 import os
 
 from launch import LaunchDescription
@@ -139,7 +138,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'rviz_config', default_value=PathJoinSubstitution([
-                FindPackageShare('startup'), 'config', 'sensors.rviz',
+                FindPackageShare('urc_sim'), 'config', 'sensors.rviz',
             ]),
             description='RViz configuration for mapping or navigation',
         ),
@@ -172,7 +171,7 @@ def generate_launch_description():
         SetEnvironmentVariable(
             name='GZ_SIM_RESOURCE_PATH',
             value=[
-                PathJoinSubstitution([FindPackageShare('startup'), 'models']),
+                PathJoinSubstitution([FindPackageShare('urc_sim'), 'models']),
                 ':',
                 PathJoinSubstitution([
                     FindPackageShare('urc_description'),
@@ -187,7 +186,7 @@ def generate_launch_description():
                 parameters=[{
                     'use_sim_time': use_sim_time,
                     'config_file': PathJoinSubstitution([
-                        FindPackageShare('startup'), 'config', name + '_bridge.yaml',
+                        FindPackageShare('urc_sim'), 'config', name + '_bridge.yaml',
                     ]),
                 }],
                 condition=IfCondition(LaunchConfiguration(flag)),
@@ -212,7 +211,7 @@ def generate_launch_description():
                         else_value=' -r -v 1 ',
                     ),
                     PathJoinSubstitution([
-                        FindPackageShare('startup'),
+                        FindPackageShare('urc_sim'),
                         'world',
                         'empty.world',
                     ]),
