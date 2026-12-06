@@ -333,6 +333,18 @@ def generate_launch_description():
         OpaqueFunction(function=launch_gazebo),
         OpaqueFunction(function=launch_icp_odometry),
         OpaqueFunction(function=launch_mapping),
+        Node(
+            package='aruco_detection', executable='aruco_detection',
+            output='screen',
+            parameters=[{'use_sim_time': use_sim_time}],
+            condition=IfCondition(LaunchConfiguration('enable_rgbd')),
+        ),
+        Node(
+            package='aruco_detection', executable='aruco_overlay',
+            output='screen',
+            parameters=[{'use_sim_time': use_sim_time}],
+            condition=IfCondition(LaunchConfiguration('enable_rgbd')),
+        ),
         robot_state_publisher,
         RegisterEventHandler(
             OnProcessExit(

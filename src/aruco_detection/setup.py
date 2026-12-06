@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'aruco_detection = aruco_detection.node:main',
+            'aruco_overlay = aruco_detection.overlay:main',
         ],
     },
 )
