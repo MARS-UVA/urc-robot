@@ -16,7 +16,7 @@ def generate_launch_description():
 
     # 2. Get the controller configuration from your hardware package
     robot_controllers = PathJoinSubstitution(
-        [FindPackageShare("rocker_bogie_control"), "config", "ros2_controllers.yaml"]
+        [FindPackageShare("urc_description"), "urc-robot", "config", "controllers.yaml"]
     )
 
     # 3. Start the Robot State Publisher to satisfy the Controller Manager

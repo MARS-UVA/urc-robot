@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(rocker_bogie_control)
+project(rocker_bogie_hardware)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -42,9 +42,6 @@ install(TARGETS ${PROJECT_NAME}
 )
 install(DIRECTORY include/
   DESTINATION include
-)
-install(DIRECTORY config/
-  DESTINATION share/${PROJECT_NAME}/config
 )
 install(FILES rocker_bogie_hardware.xml
   DESTINATION share/${PROJECT_NAME}

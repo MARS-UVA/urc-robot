@@ -14,13 +14,12 @@ def generate_launch_description():
         description="Robot description to load"
     )
     selected_robot = LaunchConfiguration("selected_robot")
-    startup_pkg = FindPackageShare("startup")
+    description_pkg = FindPackageShare("urc_description")
 
     robot_description = Command([
         "xacro ",
         PathJoinSubstitution([
-            startup_pkg,
-            "robot_description",
+            description_pkg,
             selected_robot,
             "urdf",
             "robot.urdf.xacro"
@@ -31,8 +30,7 @@ def generate_launch_description():
 
     controller_config = ParameterFile(
         PathJoinSubstitution([
-        startup_pkg,
-        "robot_description",
+        description_pkg,
         selected_robot,
         "config",
         "controllers.yaml"
@@ -74,12 +72,4 @@ def generate_launch_description():
             ],
             output="screen",
         ),
-
-        # # Starts serial communication node
-        # Node(
-        #     package="serial_communication",
-        #     executable="serial_comms",  # TODO: CHANGE THIS NAME WHEN NODE IS ACTUALLY CREATED
-        #     name="serial",
-        #     output="screen",
-        # )
     ])

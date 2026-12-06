@@ -37,7 +37,7 @@ def generate_launch_description():
     no_gui = LaunchConfiguration('no_gui')
 
     robot_description_file = PathJoinSubstitution([
-        FindPackageShare('robot_description'),
+        FindPackageShare('urc_description'),
         'urc-robot',
         'urdf',
         'robot.urdf.xacro',
@@ -175,7 +175,7 @@ def generate_launch_description():
                 PathJoinSubstitution([FindPackageShare('startup'), 'models']),
                 ':',
                 PathJoinSubstitution([
-                    FindPackageShare('robot_description'),
+                    FindPackageShare('urc_description'),
                     '..',
                 ]),
             ],

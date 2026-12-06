@@ -24,9 +24,10 @@ def generate_launch_description():
     controller_config_arg = DeclareLaunchArgument(
         'controller_config',
         default_value=PathJoinSubstitution([
-            FindPackageShare('rocker_bogie_control'),
+            FindPackageShare('urc_description'),
+            LaunchConfiguration('selected_robot'),
             'config',
-            'ros2_controllers.yaml',
+            'controllers.yaml',
         ]),
         description='ROS 2 controller configuration file',
     )
@@ -35,7 +36,7 @@ def generate_launch_description():
         FindExecutable(name='xacro'),
         ' ',
         PathJoinSubstitution([
-            FindPackageShare('robot_description'),
+            FindPackageShare('urc_description'),
             LaunchConfiguration('selected_robot'),
             'urdf',
             'robot.urdf.xacro',

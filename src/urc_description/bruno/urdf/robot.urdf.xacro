@@ -2,9 +2,9 @@
 <robot xmlns:xacro="http://wiki.ros.org/xacro" name="robot">
   <xacro:arg name="enable_rgbd" default="false"/>
   <xacro:arg name="enable_lidar" default="false"/>
-  <xacro:include filename="$(find robot_description)/bruno/urdf/rgbd.gazebo.xacro" />
+  <xacro:include filename="$(find urc_description)/bruno/urdf/rgbd.gazebo.xacro" />
 
-  <xacro:include filename="$(find robot_description)/bruno/urdf/robot.urdf" />
+  <xacro:include filename="$(find urc_description)/bruno/urdf/robot.urdf" />
 
   <!-- Navigation convention: +X points toward the blue drums (-Y of CAD).
        Keep the CAD frame and UI drive reversal unchanged. A selectable-front
@@ -16,7 +16,7 @@
     <origin xyz="0 0 0" rpy="0 0 ${pi / 2}" />
   </joint>
 
-  <xacro:include filename="$(find robot_description)/bruno/urdf/ros2_control.urdf.xacro" />
+  <xacro:include filename="$(find urc_description)/bruno/urdf/ros2_control.urdf.xacro" />
 
   <xacro:robot_ros2_control robot_backend="gazebo" />
 
@@ -135,7 +135,7 @@
         name="gz_ros2_control::GazeboSimROS2ControlPlugin">
 
       <parameters>
-        $(find robot_description)/bruno/config/controllers.yaml
+        $(find urc_description)/bruno/config/controllers.yaml
       </parameters>
 
     </plugin>

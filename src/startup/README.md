@@ -27,7 +27,7 @@ The simple housings and LiDAR mounting post are visual approximations.
 | Right RGB | `-0.25 -0.54 0.25` | Right (-pi/2 yaw) |
 | Rear roof LiDAR | `-0.55 -0.267839 0.38` | Level, 360-degree sweep |
 
-Adjust mount positions in `robot_description/urc-robot/urdf/robot.urdf.xacro`.
+Adjust mount positions in `urc_description/urc-robot/urdf/robot.urdf.xacro`.
 Sensor definitions are in the adjacent `sensors.gazebo.xacro`. Camera optical
 frames use +Z forward, +X right, +Y down. The LiDAR cloud uses `rear_lidar_link`
 with +X forward, +Y left, +Z up. Restart Gazebo after changing the model.
