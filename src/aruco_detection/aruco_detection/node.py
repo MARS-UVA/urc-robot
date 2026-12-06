@@ -15,8 +15,8 @@ from aruco_detection.detector import ArucoPoseDetector
 class ArucoDetection(Node):
     def __init__(self):
         super().__init__('aruco_detection')
-        self.declare_parameter('image_topic', '/front_rgbd/color/image_raw')
-        self.declare_parameter('camera_info_topic', '/front_rgbd/camera_info')
+        self.declare_parameter('image_topic', '/image_raw')
+        self.declare_parameter('camera_info_topic', '/camera_info')
         self.declare_parameter('marker_size', 0.2)  # Black square side in meters.
         self.marker_size = self.get_parameter('marker_size').value
         self.detector = ArucoPoseDetector(self.marker_size)

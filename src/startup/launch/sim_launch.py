@@ -330,19 +330,32 @@ def generate_launch_description():
             ]
         ],
         bridge,
+        Node(
+            package='startup', executable='mission_info', output='screen',
+            parameters=[{'use_sim_time': use_sim_time}],
+        ),
         OpaqueFunction(function=launch_gazebo),
         OpaqueFunction(function=launch_icp_odometry),
         OpaqueFunction(function=launch_mapping),
         Node(
             package='aruco_detection', executable='aruco_detection',
             output='screen',
-            parameters=[{'use_sim_time': use_sim_time}],
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'image_topic': '/front_rgbd/color/image_raw',
+                'camera_info_topic': '/front_rgbd/camera_info',
+            }],
             condition=IfCondition(LaunchConfiguration('enable_rgbd')),
         ),
         Node(
             package='aruco_detection', executable='aruco_overlay',
             output='screen',
-            parameters=[{'use_sim_time': use_sim_time}],
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'image_topic': '/front_rgbd/color/image_raw',
+                'camera_info_topic': '/front_rgbd/camera_info',
+                'overlay_topic': '/front_rgbd/aruco/overlay',
+            }],
             condition=IfCondition(LaunchConfiguration('enable_rgbd')),
         ),
         robot_state_publisher,

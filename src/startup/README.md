@@ -1,5 +1,22 @@
 # URC startup
 
+## Mission info
+
+Both rover launch files start the `mission_info` node. It publishes
+`robot_actions/msg/MissionInfo` on `/mission_info` at 1 Hz. Its only field, `elapsed`, contains
+only elapsed time formatted as `hh:mm:ss`, for example `01:23:45`.
+Hours continue past 24. In Foxglove, select `/mission_info.elapsed`.
+The timer starts when the node starts and resets on node restart or a backward
+ROS clock jump. With `use_sim_time:=true`, it starts at the first timer callback
+after simulation time arrives and pauses with the simulation.
+
+To run it independently after building and sourcing the workspace:
+
+```bash
+ros2 run startup mission_info
+ros2 topic echo /mission_info
+```
+
 ## Launch arguments
 
 ```bash
