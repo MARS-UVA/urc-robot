@@ -120,6 +120,23 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('enable_rviz')),
     )
 
+    # Gamepad driver (publishes /joy) and the teleop node that turns /joy
+    # into /diff_drive_controller/cmd_vel.
+    joy = Node(
+        package='joy',
+        executable='game_controller_node',
+        parameters=[{'deadzone': 0.05, 'autorepeat_rate': 20.0}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('enable_teleop')),
+    )
+    teleop = Node(
+        package='teleop',
+        executable='teleop',
+        parameters=[{'use_sim_time': use_sim_time}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('enable_teleop')),
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument(
@@ -161,6 +178,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'rtabmap_sync', default_value='false',
             description='Synchronize blue and orange RGB-D cameras into /rgbd_images',
+        ),
+        DeclareLaunchArgument(
+            'enable_teleop', default_value='true',
+            description='Start the gamepad driver and teleop node to drive with a controller',
         ),
         DeclareLaunchArgument('enable_side_cameras', default_value='true',
                               description='Spawn and bridge the left and right RGB cameras'),
@@ -230,4 +251,6 @@ def generate_launch_description():
         ),
         gz_spawn_entity,
         rviz,
+        joy,
+        teleop,
     ])
