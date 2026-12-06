@@ -69,6 +69,9 @@ def generate_launch_description():
         selected_robot_arg,
         controller_config_arg,
         Node(
+            package='startup', executable='mission_info', output='screen',
+        ),
+        Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
             parameters=[{'robot_description': robot_description}],

@@ -16,9 +16,9 @@ class ArucoOverlay(Node):
 
     def __init__(self):
         super().__init__('aruco_overlay')
-        self.declare_parameter('image_topic', '/front_rgbd/color/image_raw')
-        self.declare_parameter('camera_info_topic', '/front_rgbd/camera_info')
-        self.declare_parameter('overlay_topic', '/front_rgbd/aruco/overlay')
+        self.declare_parameter('image_topic', '/image_raw')
+        self.declare_parameter('camera_info_topic', '/camera_info')
+        self.declare_parameter('overlay_topic', '/aruco/overlay')
         self.declare_parameter('marker_size', 0.2)
         self.detector = ArucoPoseDetector(self.get_parameter('marker_size').value)
         self.bridge = CvBridge()
