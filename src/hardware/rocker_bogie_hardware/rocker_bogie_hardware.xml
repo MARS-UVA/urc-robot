@@ -1,5 +1,5 @@
-<library path="rocker_bogie_control">
-  <class name="rocker_bogie_control/RockerBogieSystemHardware"
+<library path="rocker_bogie_hardware">
+  <class name="rocker_bogie_hardware/RockerBogieSystemHardware"
          type="rocker_bogie_hardware::RockerBogieSystemHardware"
          base_class_type="hardware_interface::SystemInterface">
     <description>

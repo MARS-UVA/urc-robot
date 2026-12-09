@@ -1,4 +1,4 @@
-#include "rocker_bogie_control/rocker_bogie_system.hpp"
+#include "rocker_bogie_hardware/rocker_bogie_system.hpp"
 #include "hardware_interface/types/hardware_interface_type_values.hpp"
 #include "rclcpp/rclcpp.hpp"
 

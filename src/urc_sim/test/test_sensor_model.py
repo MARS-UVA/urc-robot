@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import xacro
 
 
-MODEL = (Path(__file__).resolve().parents[2] / 'robot_description' /
+MODEL = (Path(__file__).resolve().parents[2] / 'urc_description' /
          'urc-robot' / 'urdf' / 'robot.urdf.xacro')
 
 
@@ -70,4 +70,4 @@ def test_sensors_can_be_disabled_and_do_not_spawn_on_hardware():
     hardware = model(use_sim='false')
     assert hardware.findall('gazebo/sensor') == []
     assert hardware.findtext('ros2_control/hardware/plugin') == (
-        'rocker_bogie_control/RockerBogieSystemHardware')
+        'rocker_bogie_hardware/RockerBogieSystemHardware')

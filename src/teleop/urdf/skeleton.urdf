@@ -53,7 +53,7 @@
   <!-- Hardware Interface Configuration -->
   <ros2_control name="RockerBogieHardware" type="system">
     <hardware>
-      <plugin>rocker_bogie_control/RockerBogieSystemHardware</plugin>
+      <plugin>rocker_bogie_hardware/RockerBogieSystemHardware</plugin>
     </hardware>
     
     <!-- Left Side -->

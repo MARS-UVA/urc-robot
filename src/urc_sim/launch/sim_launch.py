@@ -1,6 +1,5 @@
 """Launch the URC rover in Gazebo."""
 
-import math
 import os
 
 from launch import LaunchDescription
@@ -37,7 +36,7 @@ def generate_launch_description():
     no_gui = LaunchConfiguration('no_gui')
 
     robot_description_file = PathJoinSubstitution([
-        FindPackageShare('robot_description'),
+        FindPackageShare('urc_description'),
         'urc-robot',
         'urdf',
         'robot.urdf.xacro',
@@ -121,6 +120,23 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('enable_rviz')),
     )
 
+    # Gamepad driver (publishes /joy) and the teleop node that turns /joy
+    # into /diff_drive_controller/cmd_vel.
+    joy = Node(
+        package='joy',
+        executable='game_controller_node',
+        parameters=[{'deadzone': 0.05, 'autorepeat_rate': 20.0}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('enable_teleop')),
+    )
+    teleop = Node(
+        package='teleop',
+        executable='teleop',
+        parameters=[{'use_sim_time': use_sim_time}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('enable_teleop')),
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument(
@@ -139,7 +155,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'rviz_config', default_value=PathJoinSubstitution([
-                FindPackageShare('startup'), 'config', 'sensors.rviz',
+                FindPackageShare('urc_sim'), 'config', 'sensors.rviz',
             ]),
             description='RViz configuration for mapping or navigation',
         ),
@@ -163,6 +179,10 @@ def generate_launch_description():
             'rtabmap_sync', default_value='false',
             description='Synchronize blue and orange RGB-D cameras into /rgbd_images',
         ),
+        DeclareLaunchArgument(
+            'enable_teleop', default_value='true',
+            description='Start the gamepad driver and teleop node to drive with a controller',
+        ),
         DeclareLaunchArgument('enable_side_cameras', default_value='true',
                               description='Spawn and bridge the left and right RGB cameras'),
         SetEnvironmentVariable(
@@ -172,10 +192,10 @@ def generate_launch_description():
         SetEnvironmentVariable(
             name='GZ_SIM_RESOURCE_PATH',
             value=[
-                PathJoinSubstitution([FindPackageShare('startup'), 'models']),
+                PathJoinSubstitution([FindPackageShare('urc_sim'), 'models']),
                 ':',
                 PathJoinSubstitution([
-                    FindPackageShare('robot_description'),
+                    FindPackageShare('urc_description'),
                     '..',
                 ]),
             ],
@@ -187,7 +207,7 @@ def generate_launch_description():
                 parameters=[{
                     'use_sim_time': use_sim_time,
                     'config_file': PathJoinSubstitution([
-                        FindPackageShare('startup'), 'config', name + '_bridge.yaml',
+                        FindPackageShare('urc_sim'), 'config', name + '_bridge.yaml',
                     ]),
                 }],
                 condition=IfCondition(LaunchConfiguration(flag)),
@@ -212,7 +232,7 @@ def generate_launch_description():
                         else_value=' -r -v 1 ',
                     ),
                     PathJoinSubstitution([
-                        FindPackageShare('startup'),
+                        FindPackageShare('urc_sim'),
                         'world',
                         'empty.world',
                     ]),
@@ -231,4 +251,6 @@ def generate_launch_description():
         ),
         gz_spawn_entity,
         rviz,
+        joy,
+        teleop,
     ])
